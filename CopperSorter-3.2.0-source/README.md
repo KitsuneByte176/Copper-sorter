@@ -21,3 +21,8 @@ Arclight keeps them inside the installer jar as `common.jar`:
 `libraries/*` is the folder your Arclight server creates on first start (it holds Adventure, Guava and
 other libraries that the Bukkit API classes refer to). If you compile somewhere else, point -cp at a
 folder containing those jars.
+
+## License
+Copyright (C) 2026 YourName
+
+Licensed under AGPL-3.0-or-later. See the [LICENSE](LICENSE) file.
