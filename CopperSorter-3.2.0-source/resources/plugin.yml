@@ -1,0 +1,19 @@
+name: CopperSorter
+version: 3.2.0
+main: dev.coppersorter.CopperSorterPlugin
+api-version: '26.3'
+description: Copper golems automatically sort messy chests inside sorting rooms.
+commands:
+  sorter:
+    description: CopperSorter command
+    usage: /sorter <find|get|menu|pathstick|route|terminal|outpost|pull|restock|surplus|compress|smelt|furnace|craft|autocraft|craftingtable|deposit|output|history|settings|set|reset|dedicated|nevermove|flagged|category|override|chest|watch|unwatch|watchlist|status|stats|log|setcorner1|setcorner2|sethome|rooms|deleteroom|adopt|forget|pause|resume|reload|backup>
+permissions:
+  coppersorter.admin:
+    description: Set up rooms and change settings
+    default: op
+  coppersorter.craft:
+    description: Ask golems to craft items with /sorter craft
+    default: op
+  coppersorter.use:
+    description: Use /sorter find, get and menu
+    default: true

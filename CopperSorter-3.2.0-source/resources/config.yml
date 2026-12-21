@@ -1,0 +1,177 @@
+# CopperSorter 2.0 config. Edit, then run /sorter reload
+config-version: 6
+
+# ---------------------------------------------------------------- SORTING STYLE
+# category = one chest per kind of thing (ores, food, tools...)
+# item     = every chest holds exactly ONE item type (all cobblestone together, all diamonds together...)
+# smart    = items listed in dedicated-materials get their OWN chest, everything else goes by category
+sort-mode: smart
+
+# Items that get their own dedicated chest in "smart" mode
+dedicated-materials:
+  - COBBLESTONE
+  - STONE
+  - DEEPSLATE
+  - COBBLED_DEEPSLATE
+  - DIRT
+  - SAND
+  - GRAVEL
+  - NETHERRACK
+  - GRANITE
+  - DIORITE
+  - ANDESITE
+  - OAK_LOG
+  - SPRUCE_LOG
+  - BIRCH_LOG
+  - DARK_OAK_LOG
+  - DIAMOND
+  - EMERALD
+  - IRON_INGOT
+  - GOLD_INGOT
+  - COPPER_INGOT
+  - COAL
+  - REDSTONE
+  - LAPIS_LAZULI
+  - WHEAT
+  - CARROT
+  - POTATO
+  - ROTTEN_FLESH
+  - BONE
+  - STRING
+  - GUNPOWDER
+
+# Your own categories. Name the chest [farming] (or let golems claim one automatically).
+# Custom categories win over the built-in ones.
+custom-categories:
+  farming:
+    - WHEAT_SEEDS
+    - BEETROOT_SEEDS
+    - MELON_SEEDS
+    - PUMPKIN_SEEDS
+    - BONE_MEAL
+    - HAY_BLOCK
+  mob-drops:
+    - ROTTEN_FLESH
+    - BONE
+    - STRING
+    - SPIDER_EYE
+    - GUNPOWDER
+    - ENDER_PEARL
+    - SLIME_BALL
+    - BLAZE_ROD
+    - GHAST_TEAR
+
+# Force a specific item into a specific category, for example:
+# item-overrides:
+#   SPONGE: misc
+item-overrides: {}
+
+# Items golems will never touch, even inside messy chests
+never-move: []
+
+# When a chest has several choices, golems pick the nearest (nearest) or fill the fullest first (fullest)
+fill-strategy: nearest
+
+# ---------------------------------------------------------------- GOLEM BEHAVIOUR
+max-golems: 4
+tick-interval: 10
+scan-interval-ticks: 100
+reach: 2.5
+walk-speed: 1.0
+task-timeout-seconds: 30
+blacklist-seconds: 60
+
+# How far above and below the two corners still counts as inside the room
+vertical-padding: 20
+
+# Idle golems walk back to /sorter sethome after this many seconds with nothing to do
+home-idle-seconds: 8
+
+# Spawn extra golems automatically when there is a big backlog, remove them when done
+# (needs /sorter sethome so they know where to appear)
+auto-golems: false
+auto-golem-threshold: 15
+auto-golem-despawn-seconds: 90
+
+# ---------------------------------------------------------------- WHAT GOLEMS DO
+auto-claim-chests: true      # claim EMPTY chests as category / item chests
+one-chest-per-category: true # only open a new chest for a category once the existing one is really full
+consolidate-chests: true     # empty a duplicate category chest into the others when everything fits
+fix-misfiled: true           # move items that are in the wrong chest
+merge-stacks: true           # combine half-full stacks across chests of the same type
+sort-within-chest: true      # merge and alphabetize items inside each assigned chest
+collect-dropped-items: true  # pick up items lying on the floor of the room
+
+# ---------------------------------------------------------------- CHEST NAMES (anvil rename)
+keep-tag: "[keep]"           # never touched
+input-tag: "[input]"         # always emptied
+priority-tag: "[first]"      # emptied before other messy chests
+# Pre-assign: [ores] [food] [tools] [weapons] [armor] [wood] [redstone] [building] [misc] [review],
+# your custom categories like [farming], or one exact item like [item:diamond]
+
+# ---------------------------------------------------------------- REVIEW CHEST
+# enchanted items: separate = enchanted gear and enchanted books get their own chests,
+# review = they go to the review chest, normal = sorted like any other item
+enchanted-items: separate
+# gear with less than this % durability left goes to the "damaged" chest (0 = off)
+damaged-threshold: 40
+# wool, concrete, terracotta, glass and dyes get their own chests, colors in rainbow order inside
+sort-colors: true
+flag-custom-named: true
+flagged-materials:
+  - TOTEM_OF_UNDYING
+  - ELYTRA
+  - NETHER_STAR
+  - BEACON
+  - DRAGON_EGG
+  - ENCHANTED_GOLDEN_APPLE
+  - HEART_OF_THE_SEA
+  - NETHERITE_HELMET
+  - NETHERITE_CHESTPLATE
+  - NETHERITE_LEGGINGS
+  - NETHERITE_BOOTS
+  - NETHERITE_SWORD
+  - NETHERITE_PICKAXE
+  - NETHERITE_AXE
+  - NETHERITE_SHOVEL
+  - NETHERITE_HOE
+# Shulker boxes always go to [review]
+
+# ---------------------------------------------------------------- FETCH (/sorter get, /sorter menu)
+# How close (blocks) a golem must get to you to hand over the items
+fetch-reach: 3.5
+# If the golem can't walk to you in time:  deliver = items go straight to you,  return = items go back to storage
+fetch-fallback: deliver
+
+# Deliver requested items to the room's output chest (set with /sorter output) instead of walking to you
+fetch-to-output: true
+
+# ---------------------------------------------------------------- GOLEM EXTRAS
+carry-stacks: 3              # stacks carried per trip (all going to the same chest)
+stuck-rescue: true           # teleport a golem that has been stuck in one place for stuck-seconds
+stuck-seconds: 60
+teleport-when-no-route: true # golems that can't walk to a chest at all (e.g. another floor) teleport next to it
+golems-no-collide: true      # golems pass through each other so a crowd never blocks a doorway
+auto-craft: true             # golems keep items from /sorter autocraft rules topped up
+unpack-shulkers: true        # golems empty shulker boxes and sort what is inside
+golem-click-menu: true       # open the storage menu by clicking a golem with an empty hand
+golem-click-sneak: true      # ...but only while sneaking (shift + right-click)
+
+# ---------------------------------------------------------------- OUTPOSTS, ROUTES, SMELTING
+outpost-trips: true          # golems may leave the room to take items from outposts (/sorter outpost)
+trip-invulnerable: true      # golems can't be killed while away from the room
+trip-load-chunks: true       # keep chunks loaded around a golem on a trip
+trip-chunk-radius: 2
+route-min-distance: 20       # trips shorter than this ignore marked routes
+route-snap: 30               # a route must start/end within this many blocks of the places it connects
+smelting: true               # golems feed and empty furnaces marked with /sorter furnace add
+compress-enabled: true       # golems compress items into blocks (/sorter compress)
+smelt-fuel:                  # fuel golems put into furnaces, first available is used
+  - COAL
+  - CHARCOAL
+
+# ---------------------------------------------------------------- EXTRAS
+effects: true                # sounds and particles
+log-moves: true              # writes plugins/CopperSorter/moves.log
+alerts: true                 # warns ops when a category has no room left
+backup-interval-minutes: 60  # backups of room data in plugins/CopperSorter/backups
