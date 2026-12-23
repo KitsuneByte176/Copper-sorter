@@ -23,6 +23,6 @@ other libraries that the Bukkit API classes refer to). If you compile somewhere 
 folder containing those jars.
 
 ## License
-Copyright (C) 2026 YourName
+Copyright (C) 2026 KitsuneByte
 
 Licensed under AGPL-3.0-or-later. See the [LICENSE](LICENSE) file.
